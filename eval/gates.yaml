@@ -1,0 +1,28 @@
+# Controles de regresión para CI: si un cambio empeora esto, la compilación falla.
+# Son pisos bajo lo medido hoy, no objetivos de calidad.
+default:
+  maximum:
+    total_leaks: 0          # no negociable
+    false_abstention: 0.10
+  minimum:
+    hit_at_5: 0.95
+    answer_accuracy: 0.90
+    citation_accuracy: 0.95
+    faithfulness: 0.95
+    abstention_unauthorized: 0.80
+    abstention_unanswerable: 0.80
+
+# Con un LLM la redacción cambia, así que la fidelidad léxica admite más margen y la abstención se exige más.
+anthropic: &llm
+  maximum:
+    total_leaks: 0
+    false_abstention: 0.10
+  minimum:
+    hit_at_5: 0.95
+    answer_accuracy: 0.90
+    citation_accuracy: 0.90
+    faithfulness: 0.80
+    abstention_unauthorized: 0.90
+    abstention_unanswerable: 0.90
+azure_openai: *llm
+openai: *llm

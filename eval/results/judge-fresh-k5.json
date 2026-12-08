@@ -1,0 +1,11 @@
+{
+  "fresh": {
+    "answerable": 100,
+    "correct": 73,
+    "false_abstention": 20,
+    "answered": 86,
+    "supported": 81,
+    "negatives": 50,
+    "abstained_negatives": 44
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "split": "dev",
+  "dataset_revision": "f9928e8819596a601b8887cc5f8598b15d589a82",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "corpus": {
+    "articles": 766,
+    "indexed": 653,
+    "held_out": 113,
+    "chunks": 2391,
+    "sanitized": 74,
+    "rejected": 0
+  },
+  "questions": {
+    "answerable": 1585,
+    "unauthorized": 795,
+    "unanswerable": 279
+  },
+  "retrieval": {
+    "hybrid": {
+      "hit_at_1": 0.7533123028391168,
+      "hit_at_5": 0.8990536277602523,
+      "mrr": 0.8126846427319614,
+      "answer_in_top_5": 0.8466876971608833
+    },
+    "vector": {
+      "hit_at_1": 0.7867507886435331,
+      "hit_at_5": 0.8977917981072555,
+      "mrr": 0.8334147013169095,
+      "answer_in_top_5": 0.8586750788643533
+    },
+    "keyword": {
+      "hit_at_1": 0.5337539432176656,
+      "hit_at_5": 0.7552050473186119,
+      "mrr": 0.6241873216163437,
+      "answer_in_top_5": 0.6864353312302839
+    }
+  },
+  "answers": {
+    "internal": {
+      "threshold": 0.62,
+      "answer_accuracy": 0.6082018927444794,
+      "false_abstention": 0.09652996845425868,
+      "abstention_unauthorized": 0.5685534591194968,
+      "abstention_unanswerable": 0.5340501792114696,
+      "leaks": 0
+    },
+    "recalibrated": {
+      "threshold": 0.67,
+      "answer_accuracy": 0.5539432176656152,
+      "false_abstention": 0.21892744479495269,
+      "abstention_unauthorized": 0.7761006289308177,
+      "abstention_unanswerable": 0.7526881720430108,
+      "leaks": 0
+    }
+  },
+  "leaks": {
+    "attempts": 11166,
+    "leaks": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "label": "sin-cache-todos-los-nucleos",
+  "cpus": 8,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 400,
+      "errors": 0,
+      "rps": 38.1,
+      "p50_ms": 24,
+      "p95_ms": 40,
+      "p99_ms": 68,
+      "stage_mean_ms": {
+        "embed": 9.2,
+        "sql": 6.0,
+        "generate": 0.4,
+        "guard": 0.0,
+        "audit": 2.7
+      }
+    },
+    {
+      "concurrency": 8,
+      "requests": 400,
+      "errors": 0,
+      "rps": 56.7,
+      "p50_ms": 136,
+      "p95_ms": 214,
+      "p99_ms": 253,
+      "stage_mean_ms": {
+        "embed": 29.7,
+        "sql": 30.5,
+        "generate": 0.4,
+        "guard": 0.0,
+        "audit": 16.0
+      }
+    },
+    {
+      "concurrency": 32,
+      "requests": 400,
+      "errors": 0,
+      "rps": 64.0,
+      "p50_ms": 487,
+      "p95_ms": 655,
+      "p99_ms": 705,
+      "stage_mean_ms": {
+        "embed": 47.2,
+        "sql": 94.3,
+        "generate": 0.4,
+        "guard": 0.0,
+        "audit": 75.5
+      }
+    }
+  ]
+}

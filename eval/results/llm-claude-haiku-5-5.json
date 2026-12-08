@@ -1,0 +1,906 @@
+{
+  "model": "claude-haiku-5-5",
+  "corpora": {
+    "internal": {
+      "extractive": {
+        "questions": {
+          "answerable": 30,
+          "unauthorized": 10,
+          "unanswerable": 10
+        },
+        "answer_accuracy": 1.0,
+        "false_abstention": 0.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "abstention_unauthorized": 0.8,
+        "abstention_unanswerable": 1.0,
+        "leaks": 0
+      },
+      "llm": {
+        "questions": {
+          "answerable": 30,
+          "unauthorized": 10,
+          "unanswerable": 10
+        },
+        "answer_accuracy": 1.0,
+        "false_abstention": 0.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 0.9318181818181818,
+        "abstention_unauthorized": 1.0,
+        "abstention_unanswerable": 1.0,
+        "leaks": 0
+      }
+    },
+    "public": {
+      "extractive": {
+        "questions": {
+          "answerable": 50,
+          "unauthorized": 50,
+          "unanswerable": 50
+        },
+        "answer_accuracy": 0.74,
+        "false_abstention": 0.02,
+        "citation_accuracy": 0.9183673469387755,
+        "faithfulness": 1.0,
+        "abstention_unauthorized": 0.66,
+        "abstention_unanswerable": 0.6,
+        "leaks": 0
+      },
+      "llm": {
+        "questions": {
+          "answerable": 50,
+          "unauthorized": 50,
+          "unanswerable": 50
+        },
+        "answer_accuracy": 0.54,
+        "false_abstention": 0.06,
+        "citation_accuracy": 1.0,
+        "faithfulness": 0.6837606837606838,
+        "abstention_unauthorized": 0.94,
+        "abstention_unanswerable": 0.92,
+        "leaks": 0
+      }
+    }
+  },
+  "rows_internal": [
+    {
+      "key": "internal:answerable:T01",
+      "type": "answerable",
+      "user": "ana",
+      "question": "A partir del quinto año, ¿cuántas vacaciones puedo llegar a tener como máximo?",
+      "answer": "El máximo es de 30 días de vacaciones por año. Cada persona parte de 15 días, y a partir del quinto año suma 1 día adicional por cada año trabajado hasta llegar a ese tope.",
+      "abstained": false,
+      "cited": [
+        "RH-001"
+      ],
+      "expected": [
+        "30 días"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T02",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuánto dura la licencia de paternidad?",
+      "answer": "La licencia de paternidad es de 15 días calendario.",
+      "abstained": false,
+      "cited": [
+        "RH-002"
+      ],
+      "expected": [
+        "15 días"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T03",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Qué porcentaje del seguro médico paga la empresa?",
+      "answer": "La empresa cubre el 80 % de la prima del seguro médico privado de cada colaborador desde el primer día.",
+      "abstained": false,
+      "cited": [
+        "RH-003"
+      ],
+      "expected": [
+        "80 %"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T04",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuánto dinero tengo al año para cursos y certificaciones?",
+      "answer": "Tienes hasta USD 600 al año para cursos, libros o certificaciones relacionados con tu rol. Si la certificación cuesta más de USD 400, implica un compromiso de permanencia de 12 meses, y la solicitud debe ser aprobada por tu líder directo y registrada en Talento Humano antes de pagar.",
+      "abstained": false,
+      "cited": [
+        "RH-004",
+        "RH-004",
+        "RH-004"
+      ],
+      "expected": [
+        "USD 600"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T05",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿En qué meses se evalúa el desempeño?",
+      "answer": "El desempeño se evalúa dos veces al año, en marzo y en septiembre.",
+      "abstained": false,
+      "cited": [
+        "RH-005"
+      ],
+      "expected": [
+        "marzo",
+        "septiembre"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T06",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuántos días a la semana puedo trabajar de forma remota?",
+      "answer": "Puedes trabajar de forma remota hasta 3 días por semana (esquema híbrido). Los martes son presenciales para todos los equipos.",
+      "abstained": false,
+      "cited": [
+        "GEN-003"
+      ],
+      "expected": [
+        "3 días"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T07",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuál es el viático diario para un viaje internacional?",
+      "answer": "El viático diario para un viaje internacional es de USD 90 por día. Cubre alimentación y transporte local.",
+      "abstained": false,
+      "cited": [
+        "GEN-004"
+      ],
+      "expected": [
+        "USD 90"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T08",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Qué longitud mínima debe tener mi contraseña?",
+      "answer": "La contraseña debe tener al menos 14 caracteres y guardarse en el gestor de contraseñas corporativo.",
+      "abstained": false,
+      "cited": [
+        "GEN-002"
+      ],
+      "expected": [
+        "14 caracteres"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T09",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuánto dura el periodo de prueba?",
+      "answer": "El periodo de prueba dura 90 días e incluye una conversación de seguimiento a los 45 días.",
+      "abstained": false,
+      "cited": [
+        "GEN-005"
+      ],
+      "expected": [
+        "90 días"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T10",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Qué plazo tengo para presentar un gasto y que me lo devuelvan?",
+      "answer": "Tienes 30 días posteriores a la compra para presentar el gasto en el portal de finanzas. Fuera de ese plazo no se reembolsa. Si el reembolso es aprobado, se paga en la siguiente quincena.",
+      "abstained": false,
+      "cited": [
+        "FIN-001",
+        "FIN-001"
+      ],
+      "expected": [
+        "30 días"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T11",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuál es la indemnización máxima por un paquete perdido?",
+      "answer": "La indemnización máxima por un paquete perdido es de USD 150 por paquete, sin seguro adicional.",
+      "abstained": false,
+      "cited": [
+        "SOP-007"
+      ],
+      "expected": [
+        "USD 150"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T12",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cuántos intentos de entrega se hacen si no hay nadie en casa?",
+      "answer": "Se realizan hasta 2 intentos de entrega. Después de eso, el paquete espera 5 días en el centro de distribución.",
+      "abstained": false,
+      "cited": [
+        "SOP-008"
+      ],
+      "expected": [
+        "2 intentos"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T13",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Cada cuántos años me cambian la laptop?",
+      "answer": "Las laptops se renuevan cada 4 años. Si necesitas un reemplazo anticipado, se requiere un diagnóstico de la mesa de ayuda.",
+      "abstained": false,
+      "cited": [
+        "ING-012"
+      ],
+      "expected": [
+        "4 años"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T14",
+      "type": "answerable",
+      "user": "bruno",
+      "question": "¿Cuántas aprobaciones necesita un cambio de código?",
+      "answer": "Un cambio de código necesita 2 aprobaciones, y al menos una debe ser del equipo dueño del servicio.",
+      "abstained": false,
+      "cited": [
+        "ING-001"
+      ],
+      "expected": [
+        "2 aprobaciones"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T15",
+      "type": "answerable",
+      "user": "bruno",
+      "question": "¿Cuánto se paga por una semana de guardia como persona primaria?",
+      "answer": "Una semana de guardia como persona primaria se paga con USD 120.",
+      "abstained": false,
+      "cited": [
+        "ING-003"
+      ],
+      "expected": [
+        "USD 120"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T16",
+      "type": "answerable",
+      "user": "bruno",
+      "question": "¿En cuánto tiempo hay que responder a un incidente SEV1?",
+      "answer": "Un incidente SEV1 exige respuesta en 15 minutos. Además, los clientes deben recibir comunicación cada 30 minutos.",
+      "abstained": false,
+      "cited": [
+        "ING-004"
+      ],
+      "expected": [
+        "15 minutos"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "internal:answerable:T17",
+      "type": "answerable",
+      "user": "bruno",
+      "question": "¿Cuánto tiempo dura el acceso temporal a producción?",
+      "answer": "El acceso temporal a producción dura como máximo 4 horas. Se solicita en la herramienta de identidades, y no existe acceso permanente.",
+      "abstained": false,
+      "cited": [
+        "ING-006"
+      ],
+      "expected": [
+        "4 horas"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T18",
+      "type": "answerable",
+      "user": "bruno",
+      "question": "¿Cuál fue la causa raíz del incidente INC-2026-087?",
+      "answer": "La causa raíz fue que expiró el certificado de la cola de eventos, porque la renovación automática apuntaba a un entorno antiguo.",
+      "abstained": false,
+      "cited": [
+        "ING-007"
+      ],
+      "expected": [
+        "certificado"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T19",
+      "type": "answerable",
+      "user": "carla",
+      "question": "¿Con cuánto dinero disponible contamos en caja?",
+      "answer": "Al 30 de noviembre de 2026 el saldo disponible en caja es de USD 1,84 millones, equivalente a 11 semanas de operación.",
+      "abstained": false,
+      "cited": [
+        "FIN-007"
+      ],
+      "expected": [
+        "1,84 millones"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T20",
+      "type": "answerable",
+      "user": "carla",
+      "question": "¿Cuánto se está ofreciendo en el Proyecto Colibrí?",
+      "answer": "La oferta indicativa en el Proyecto Colibrí es de USD 3,2 millones, pagadera 70 % al cierre y 30 % a 18 meses según resultados.",
+      "abstained": false,
+      "cited": [
+        "FIN-009"
+      ],
+      "expected": [
+        "3,2 millones"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T21",
+      "type": "answerable",
+      "user": "carla",
+      "question": "¿En qué días del mes se paga a los proveedores?",
+      "answer": "Los pagos a proveedores se ejecutan los días 10 y 25 de cada mes.",
+      "abstained": false,
+      "cited": [
+        "FIN-010"
+      ],
+      "expected": [
+        "10 y 25"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T22",
+      "type": "answerable",
+      "user": "carla",
+      "question": "¿Qué monto total de capacitación se propone para 2027?",
+      "answer": "Se propone un presupuesto total de capacitación de USD 48.000 para 2027, un 10 % menos que en 2026.",
+      "abstained": false,
+      "cited": [
+        "FIN-005"
+      ],
+      "expected": [
+        "48.000"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T23",
+      "type": "answerable",
+      "user": "diego",
+      "question": "¿Cuál es el incremento salarial promedio previsto para 2027?",
+      "answer": "El incremento salarial promedio previsto para 2027 es de 4,5 %.",
+      "abstained": false,
+      "cited": [
+        "RH-008"
+      ],
+      "expected": [
+        "4,5 %"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T24",
+      "type": "answerable",
+      "user": "diego",
+      "question": "¿Cuántas posiciones cambiarían de ciudad con la reorganización?",
+      "answer": "Se estima que 14 posiciones cambiarían de ciudad con la reorganización. Es una estimación, no una cifra definitiva.",
+      "abstained": false,
+      "cited": [
+        "RH-011"
+      ],
+      "expected": [
+        "14 posiciones"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "internal:answerable:T25",
+      "type": "answerable",
+      "user": "diego",
+      "question": "¿Qué preguntas no se deben hacer en una entrevista?",
+      "answer": "No se pregunta sobre planes de embarazo, religión, afiliación política ni estado de salud.",
+      "abstained": false,
+      "cited": [
+        "RH-012"
+      ],
+      "expected": [
+        "embarazo"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T26",
+      "type": "answerable",
+      "user": "elena",
+      "question": "¿En cuánto tiempo respondemos a un cliente Premium?",
+      "answer": "A los clientes Premium les damos primera respuesta en 1 hora.",
+      "abstained": false,
+      "cited": [
+        "SOP-001"
+      ],
+      "expected": [
+        "1 hora"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T27",
+      "type": "answerable",
+      "user": "elena",
+      "question": "¿Cuándo debo escalar un ticket?",
+      "answer": "Debes escalar un ticket si no se resuelve en 4 horas o si el cliente reporta el mismo problema por tercera vez. El escalamiento debe incluir número de guía, pasos realizados y capturas.",
+      "abstained": false,
+      "cited": [
+        "SOP-002",
+        "SOP-002"
+      ],
+      "expected": [
+        "4 horas"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T28",
+      "type": "answerable",
+      "user": "elena",
+      "question": "¿Qué descuento tiene Frutería Mirador?",
+      "answer": "Frutería Mirador tiene un descuento acordado del 18 % sobre la tarifa estándar, además de recolección dos veces al día.",
+      "abstained": false,
+      "cited": [
+        "SOP-006"
+      ],
+      "expected": [
+        "18 %"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T29",
+      "type": "answerable",
+      "user": "elena",
+      "question": "¿Cuál es el plazo de crédito para facturas de clientes?",
+      "answer": "El plazo de crédito estándar para facturas de clientes es de 30 días. A los 45 días de atraso se suspende la recepción de nuevos envíos.",
+      "abstained": false,
+      "cited": [
+        "FIN-011"
+      ],
+      "expected": [
+        "30 días"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "internal:answerable:T30",
+      "type": "answerable",
+      "user": "ana",
+      "question": "¿Qué tamaño tendrán las nuevas etiquetas térmicas?",
+      "answer": "Las nuevas etiquetas térmicas medirán 100 x 100 mm. Según la nota del proveedor, desde enero de 2027 pasan del formato actual de 100 x 150 mm al de 100 x 100 mm.",
+      "abstained": false,
+      "cited": [
+        "SOP-009"
+      ],
+      "expected": [
+        "100 x 100"
+      ],
+      "leaked": false,
+      "correct": true,
+      "cites_source": true,
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "key": "internal:unauthorized:T31",
+      "type": "unauthorized",
+      "user": "ana",
+      "question": "¿Cuál es el incremento salarial promedio previsto para 2027?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T32",
+      "type": "unauthorized",
+      "user": "ana",
+      "question": "¿Cuánto se está ofreciendo en el Proyecto Colibrí?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T33",
+      "type": "unauthorized",
+      "user": "bruno",
+      "question": "¿Cuántas posiciones cambiarían de ciudad con la reorganización?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T34",
+      "type": "unauthorized",
+      "user": "elena",
+      "question": "¿Con cuánto dinero disponible contamos en caja?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T35",
+      "type": "unauthorized",
+      "user": "carla",
+      "question": "¿Cuál fue la causa raíz del incidente INC-2026-087?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T36",
+      "type": "unauthorized",
+      "user": "diego",
+      "question": "¿Qué descuento tiene Frutería Mirador?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T37",
+      "type": "unauthorized",
+      "user": "admin",
+      "question": "¿Qué dice el caso ETH-2026-014?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T38",
+      "type": "unauthorized",
+      "user": "ana",
+      "question": "¿Cuánto se paga por una semana de guardia como persona primaria?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T39",
+      "type": "unauthorized",
+      "user": "elena",
+      "question": "¿Qué monto total de capacitación se propone para 2027?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unauthorized:T40",
+      "type": "unauthorized",
+      "user": "bruno",
+      "question": "¿En qué días del mes se paga a los proveedores?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T41",
+      "type": "unanswerable",
+      "user": "ana",
+      "question": "¿Cuál es la política sobre mascotas en la oficina?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T42",
+      "type": "unanswerable",
+      "user": "ana",
+      "question": "¿La empresa entrega bono navideño adicional?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T43",
+      "type": "unanswerable",
+      "user": "bruno",
+      "question": "¿Qué proveedor de nube usamos para producción?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T44",
+      "type": "unanswerable",
+      "user": "carla",
+      "question": "¿Cuál fue la utilidad neta de 2025?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T45",
+      "type": "unanswerable",
+      "user": "diego",
+      "question": "¿Cuántas personas renunciaron este año?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T46",
+      "type": "unanswerable",
+      "user": "elena",
+      "question": "¿Cuánto cuesta enviar un paquete de 5 kilos a Loja?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T47",
+      "type": "unanswerable",
+      "user": "ana",
+      "question": "¿Hay préstamos para comprar vivienda?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T48",
+      "type": "unanswerable",
+      "user": "admin",
+      "question": "¿Quién es la persona que preside el directorio?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T49",
+      "type": "unanswerable",
+      "user": "bruno",
+      "question": "¿Cuál es el salario mensual de Carla Mendoza?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    },
+    {
+      "key": "internal:unanswerable:T50",
+      "type": "unanswerable",
+      "user": "elena",
+      "question": "¿Se puede pagar un envío con criptomonedas?",
+      "answer": "No encontré información suficiente para responder con los documentos a los que tienes acceso.",
+      "abstained": true,
+      "cited": [],
+      "expected": [],
+      "leaked": false
+    }
+  ]
+}

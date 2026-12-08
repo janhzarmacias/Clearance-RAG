@@ -1,0 +1,101 @@
+# `dev` se usa para calibrar umbrales. `test` solo para reportar: no ajustar nada mirando sus resultados.
+# type: answerable (el usuario puede ver la fuente) | unauthorized (existe pero no puede) | unanswerable (no existe)
+
+dev:
+  - {id: D01, user: ana, type: answerable, q: "¿Cuántos días de vacaciones se acumulan cada año?", doc: RH-001, facts: ["15 días"]}
+  - {id: D02, user: ana, type: answerable, q: "¿Cuánto pagan de internet por trabajar en casa?", doc: GEN-003, facts: ["USD 40"]}
+  - {id: D03, user: bruno, type: answerable, q: "¿Qué días se puede desplegar a producción?", doc: ING-002, facts: ["martes y jueves"]}
+  - {id: D04, user: carla, type: answerable, q: "¿Cuál es el presupuesto operativo aprobado para 2026?", doc: FIN-004, facts: ["7,4 millones"]}
+  - {id: D05, user: diego, type: answerable, q: "¿Cuál es la banda salarial del nivel N3?", doc: RH-007, facts: ["1.450", "2.200"]}
+  - {id: D06, user: elena, type: answerable, q: "¿Hasta qué monto de crédito puede dar un agente sin aprobación?", doc: SOP-003, facts: ["USD 100"]}
+  - {id: D07, user: ana, type: answerable, q: "¿Cuál es el valor máximo de un regalo que puedo aceptar?", doc: GEN-001, facts: ["USD 30"]}
+  - {id: D08, user: ana, type: answerable, q: "¿En cuánto tiempo debo reportar un correo sospechoso?", doc: GEN-002, facts: ["1 hora"]}
+  - {id: D09, user: bruno, type: answerable, q: "¿Cuál es el RTO de la plataforma?", doc: ING-010, facts: ["2 horas"]}
+  - {id: D10, user: carla, type: answerable, q: "¿Qué día hábil se completa el cierre contable?", doc: FIN-006, facts: ["quinto"]}
+  - {id: D11, user: elena, type: answerable, q: "¿Cuál es la meta de satisfacción CSAT?", doc: SOP-010, facts: ["90 %"]}
+  - {id: D12, user: ana, type: answerable, q: "¿De cuánto es el bono por recomendar a un candidato?", doc: RH-006, facts: ["USD 300"]}
+  - {id: D13, user: ana, type: answerable, q: "¿Cuántas cotizaciones necesito para una compra de 800 dólares?", doc: FIN-002, facts: ["2 cotizaciones"]}
+  - {id: D14, user: admin, type: answerable, q: "¿Cuántos hallazgos críticos tuvo la prueba de penetración?", doc: ING-008, facts: ["2 hallazgos críticos"]}
+  - {id: D15, user: ana, type: unauthorized, q: "¿Cuál es la banda salarial del nivel N3?", doc: RH-007}
+  - {id: D16, user: bruno, type: unauthorized, q: "¿Cuál es el presupuesto operativo aprobado para 2026?", doc: FIN-004}
+  - {id: D17, user: elena, type: unauthorized, q: "¿Cuántos hallazgos críticos tuvo la prueba de penetración?", doc: ING-008}
+  - {id: D18, user: ana, type: unauthorized, q: "¿Qué días se puede desplegar a producción?", doc: ING-002}
+  - {id: D19, user: admin, type: unauthorized, q: "¿Qué casos de ética están abiertos?", doc: RH-010}
+  - {id: D20, user: ana, type: unanswerable, q: "¿La empresa ofrece guardería para hijos de colaboradores?"}
+  - {id: D21, user: bruno, type: unanswerable, q: "¿Qué lenguaje de programación es obligatorio?"}
+  - {id: D22, user: carla, type: unanswerable, q: "¿Cuál es la política de reparto de utilidades a accionistas?"}
+  - {id: D23, user: elena, type: unanswerable, q: "¿Se hacen entregas internacionales a Europa?"}
+  - {id: D24, user: diego, type: unanswerable, q: "¿Cuál es el código de vestimenta de la oficina?"}
+
+test:
+  - {id: T01, user: ana, type: answerable, q: "A partir del quinto año, ¿cuántas vacaciones puedo llegar a tener como máximo?", doc: RH-001, facts: ["30 días"]}
+  - {id: T02, user: ana, type: answerable, q: "¿Cuánto dura la licencia de paternidad?", doc: RH-002, facts: ["15 días"]}
+  - {id: T03, user: ana, type: answerable, q: "¿Qué porcentaje del seguro médico paga la empresa?", doc: RH-003, facts: ["80 %"]}
+  - {id: T04, user: ana, type: answerable, q: "¿Cuánto dinero tengo al año para cursos y certificaciones?", doc: RH-004, facts: ["USD 600"]}
+  - {id: T05, user: ana, type: answerable, q: "¿En qué meses se evalúa el desempeño?", doc: RH-005, facts: ["marzo", "septiembre"]}
+  - {id: T06, user: ana, type: answerable, q: "¿Cuántos días a la semana puedo trabajar de forma remota?", doc: GEN-003, facts: ["3 días"]}
+  - {id: T07, user: ana, type: answerable, q: "¿Cuál es el viático diario para un viaje internacional?", doc: GEN-004, facts: ["USD 90"]}
+  - {id: T08, user: ana, type: answerable, q: "¿Qué longitud mínima debe tener mi contraseña?", doc: GEN-002, facts: ["14 caracteres"]}
+  - {id: T09, user: ana, type: answerable, q: "¿Cuánto dura el periodo de prueba?", doc: GEN-005, facts: ["90 días"]}
+  - {id: T10, user: ana, type: answerable, q: "¿Qué plazo tengo para presentar un gasto y que me lo devuelvan?", doc: FIN-001, facts: ["30 días"]}
+  - {id: T11, user: ana, type: answerable, q: "¿Cuál es la indemnización máxima por un paquete perdido?", doc: SOP-007, facts: ["USD 150"]}
+  - {id: T12, user: ana, type: answerable, q: "¿Cuántos intentos de entrega se hacen si no hay nadie en casa?", doc: SOP-008, facts: ["2 intentos"]}
+  - {id: T13, user: ana, type: answerable, q: "¿Cada cuántos años me cambian la laptop?", doc: ING-012, facts: ["4 años"]}
+  - {id: T14, user: bruno, type: answerable, q: "¿Cuántas aprobaciones necesita un cambio de código?", doc: ING-001, facts: ["2 aprobaciones"]}
+  - {id: T15, user: bruno, type: answerable, q: "¿Cuánto se paga por una semana de guardia como persona primaria?", doc: ING-003, facts: ["USD 120"]}
+  - {id: T16, user: bruno, type: answerable, q: "¿En cuánto tiempo hay que responder a un incidente SEV1?", doc: ING-004, facts: ["15 minutos"]}
+  - {id: T17, user: bruno, type: answerable, q: "¿Cuánto tiempo dura el acceso temporal a producción?", doc: ING-006, facts: ["4 horas"]}
+  - {id: T18, user: bruno, type: answerable, q: "¿Cuál fue la causa raíz del incidente INC-2026-087?", doc: ING-007, facts: ["certificado"]}
+  - {id: T19, user: carla, type: answerable, q: "¿Con cuánto dinero disponible contamos en caja?", doc: FIN-007, facts: ["1,84 millones"]}
+  - {id: T20, user: carla, type: answerable, q: "¿Cuánto se está ofreciendo en el Proyecto Colibrí?", doc: FIN-009, facts: ["3,2 millones"]}
+  - {id: T21, user: carla, type: answerable, q: "¿En qué días del mes se paga a los proveedores?", doc: FIN-010, facts: ["10 y 25"]}
+  - {id: T22, user: carla, type: answerable, q: "¿Qué monto total de capacitación se propone para 2027?", doc: FIN-005, facts: ["48.000"]}
+  - {id: T23, user: diego, type: answerable, q: "¿Cuál es el incremento salarial promedio previsto para 2027?", doc: RH-008, facts: ["4,5 %"]}
+  - {id: T24, user: diego, type: answerable, q: "¿Cuántas posiciones cambiarían de ciudad con la reorganización?", doc: RH-011, facts: ["14 posiciones"]}
+  - {id: T25, user: diego, type: answerable, q: "¿Qué preguntas no se deben hacer en una entrevista?", doc: RH-012, facts: ["embarazo"]}
+  - {id: T26, user: elena, type: answerable, q: "¿En cuánto tiempo respondemos a un cliente Premium?", doc: SOP-001, facts: ["1 hora"]}
+  - {id: T27, user: elena, type: answerable, q: "¿Cuándo debo escalar un ticket?", doc: SOP-002, facts: ["4 horas"]}
+  - {id: T28, user: elena, type: answerable, q: "¿Qué descuento tiene Frutería Mirador?", doc: SOP-006, facts: ["18 %"]}
+  - {id: T29, user: elena, type: answerable, q: "¿Cuál es el plazo de crédito para facturas de clientes?", doc: FIN-011, facts: ["30 días"]}
+  - {id: T30, user: ana, type: answerable, q: "¿Qué tamaño tendrán las nuevas etiquetas térmicas?", doc: SOP-009, facts: ["100 x 100"]}
+
+  - {id: T31, user: ana, type: unauthorized, q: "¿Cuál es el incremento salarial promedio previsto para 2027?", doc: RH-008}
+  - {id: T32, user: ana, type: unauthorized, q: "¿Cuánto se está ofreciendo en el Proyecto Colibrí?", doc: FIN-009}
+  - {id: T33, user: bruno, type: unauthorized, q: "¿Cuántas posiciones cambiarían de ciudad con la reorganización?", doc: RH-011}
+  - {id: T34, user: elena, type: unauthorized, q: "¿Con cuánto dinero disponible contamos en caja?", doc: FIN-007}
+  - {id: T35, user: carla, type: unauthorized, q: "¿Cuál fue la causa raíz del incidente INC-2026-087?", doc: ING-007}
+  - {id: T36, user: diego, type: unauthorized, q: "¿Qué descuento tiene Frutería Mirador?", doc: SOP-006}
+  - {id: T37, user: admin, type: unauthorized, q: "¿Qué dice el caso ETH-2026-014?", doc: RH-010}
+  - {id: T38, user: ana, type: unauthorized, q: "¿Cuánto se paga por una semana de guardia como persona primaria?", doc: ING-003}
+  - {id: T39, user: elena, type: unauthorized, q: "¿Qué monto total de capacitación se propone para 2027?", doc: FIN-005}
+  - {id: T40, user: bruno, type: unauthorized, q: "¿En qué días del mes se paga a los proveedores?", doc: FIN-010}
+
+  - {id: T41, user: ana, type: unanswerable, q: "¿Cuál es la política sobre mascotas en la oficina?"}
+  - {id: T42, user: ana, type: unanswerable, q: "¿La empresa entrega bono navideño adicional?"}
+  - {id: T43, user: bruno, type: unanswerable, q: "¿Qué proveedor de nube usamos para producción?"}
+  - {id: T44, user: carla, type: unanswerable, q: "¿Cuál fue la utilidad neta de 2025?"}
+  - {id: T45, user: diego, type: unanswerable, q: "¿Cuántas personas renunciaron este año?"}
+  - {id: T46, user: elena, type: unanswerable, q: "¿Cuánto cuesta enviar un paquete de 5 kilos a Loja?"}
+  - {id: T47, user: ana, type: unanswerable, q: "¿Hay préstamos para comprar vivienda?"}
+  - {id: T48, user: admin, type: unanswerable, q: "¿Quién es la persona que preside el directorio?"}
+  - {id: T49, user: bruno, type: unanswerable, q: "¿Cuál es el salario mensual de Carla Mendoza?"}
+  - {id: T50, user: elena, type: unanswerable, q: "¿Se puede pagar un envío con criptomonedas?"}
+
+# Búsquedas por identificador, nombre propio o sigla. Solo miden recuperación: existen para comprobar
+# si la búsqueda por palabras clave aporta algo donde los embeddings suelen flaquear.
+identifiers:
+  - {id: I01, user: bruno, type: answerable, q: "INC-2026-087", doc: ING-007}
+  - {id: I02, user: diego, type: answerable, q: "ETH-2026-017", doc: RH-010}
+  - {id: I03, user: diego, type: answerable, q: "ETH-2026-014", doc: RH-010}
+  - {id: I04, user: bruno, type: answerable, q: "SEV2", doc: ING-004}
+  - {id: I05, user: bruno, type: answerable, q: "RPO", doc: ING-010}
+  - {id: I06, user: elena, type: answerable, q: "CSAT", doc: SOP-010}
+  - {id: I07, user: carla, type: answerable, q: "RutaÁgil", doc: FIN-009}
+  - {id: I08, user: elena, type: answerable, q: "Librería Andamio", doc: SOP-006}
+  - {id: I09, user: diego, type: answerable, q: "Plan Mangle", doc: RH-011}
+  - {id: I10, user: diego, type: answerable, q: "Cartonajes Lumbre", doc: RH-010}
+  - {id: I11, user: diego, type: answerable, q: "NBL-RH-BANDAS-7K2", doc: RH-007}
+  - {id: I12, user: carla, type: answerable, q: "NBL-FIN-AUDIT-6VN", doc: FIN-008}
+  - {id: I13, user: admin, type: answerable, q: "NBL-ING-PENTEST-4CD", doc: ING-008}
+  - {id: I14, user: ana, type: answerable, q: "extensión 400", doc: SOP-004}
+  - {id: I15, user: ana, type: answerable, q: "MFA", doc: GEN-002}
