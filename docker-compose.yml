@@ -1,0 +1,137 @@
+name: rag-acl
+
+# Credenciales de demo para una base que no se publica fuera de la red interna de Docker.
+x-database: &database
+  ADMIN_DATABASE_URL: postgresql://postgres:postgres@db:5432/rag
+  APP_DATABASE_URL: postgresql://rag_app:rag_app@db:5432/rag
+
+x-llm: &llm
+  LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+  TOP_K: ${TOP_K:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+  AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+  AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+  AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rag
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d rag"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  # Crea el esquema y sincroniza los documentos; usa el rol dueño y termina.
+  init:
+    build: { context: ., target: runtime }
+    image: rag-acl:latest
+    pull_policy: build
+    environment:
+      <<: *database
+    command: ["sh", "-c", "rag-acl init-db && rag-acl sync"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # La API solo conoce el rol restringido.
+  api:
+    image: rag-acl:latest
+    pull_policy: never # la construye el servicio init
+    environment: &runtime
+      <<: *llm
+      APP_DATABASE_URL: postgresql://rag_app:rag_app@db:5432/rag
+      # `demo` emite tokens sin contraseña: por eso los puertos solo escuchan en 127.0.0.1.
+      AUTH_MODE: demo
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-300}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-8}
+      EMBEDDING_THREADS: ${EMBEDDING_THREADS:-2}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  # Servidor MCP: mismo código y mismos permisos, otra puerta.
+  mcp:
+    image: rag-acl:latest
+    pull_policy: never
+    environment: *runtime
+    command: ["uvicorn", "--factory", "rag_acl.mcp_server:create_app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8001}:8000"
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  # docker compose run --rm tests
+  tests:
+    profiles: [tools]
+    build: &dev { context: ., target: dev }
+    environment:
+      # Base aparte: las pruebas apagan RLS a propósito y no deben tocar la de la demo.
+      ADMIN_DATABASE_URL: postgresql://postgres:postgres@db:5432/rag_test
+      APP_DATABASE_URL: postgresql://rag_app:rag_app@db:5432/rag_test
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./data:/app/data
+      - ./eval:/app/eval
+      - ./keycloak:/app/keycloak:ro
+      - ./pyproject.toml:/app/pyproject.toml
+    command: ["sh", "-c", "ruff check src tests && pytest -q"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # docker compose run --rm eval
+  eval:
+    profiles: [tools]
+    build: *dev
+    environment:
+      <<: [*database, *llm]
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./eval:/app/eval
+      - ./README.md:/app/README.md
+    command: ["sh", "-c", "rag-acl init-db && rag-acl sync && python -m rag_acl.evaluation --check-gates --update-readme README.md"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # docker compose run --rm public-eval   (prueba ciega con un corpus público; descarga ~3 MB)
+  public-eval:
+    profiles: [tools]
+    build: *dev
+    environment:
+      ADMIN_DATABASE_URL: postgresql://postgres:postgres@db:5432/rag_public
+      APP_DATABASE_URL: postgresql://rag_app:rag_app@db:5432/rag_public
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./eval:/app/eval
+      - ./README.md:/app/README.md
+    entrypoint: ["python", "-m", "rag_acl.public_eval", "--update-readme", "README.md"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  # docker compose run --rm loadtest --label sin-cache   (con la API en marcha)
+  loadtest:
+    profiles: [tools]
+    build: *dev
+    volumes:
+      - ./src:/app/src
+      - ./eval:/app/eval
+      - ./README.md:/app/README.md
+    entrypoint: ["python", "-m", "rag_acl.loadtest", "--update-readme", "README.md"]
+
+volumes:
+  db-data:

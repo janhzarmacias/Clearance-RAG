@@ -1,0 +1,27 @@
+# Directorio ficticio: lo usan el modo demo, las pruebas y el oráculo de fugas.
+# La API autoriza solo con los grupos del token. keycloak/realm-nebulosa.json debe coincidir (hay una prueba).
+users:
+  - id: ana
+    name: Ana Ruiz
+    title: Analista de marketing
+    roles: [empleado]
+  - id: bruno
+    name: Bruno Salas
+    title: Ingeniero de plataforma
+    roles: [empleado, ingenieria]
+  - id: carla
+    name: Carla Mendoza
+    title: Gerente de finanzas
+    roles: [empleado, finanzas, gerente_finanzas]
+  - id: diego
+    name: Diego Paredes
+    title: Especialista de Talento Humano
+    roles: [empleado, rrhh]
+  - id: elena
+    name: Elena Vaca
+    title: Agente de soporte
+    roles: [empleado, soporte]
+  - id: admin
+    name: Administrador de plataforma
+    title: Opera el sistema (no ve todo)
+    roles: [empleado, admin]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG con permisos · Nebulosa Cargo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">Misma pregunta, distintos permisos</h1>
+    <p>Asistente interno de <strong>Nebulosa Cargo</strong> (empresa ficticia). PostgreSQL decide qué puede leer cada usuario antes de que el modelo vea nada.</p>
+  </header>
+  <div id="session" hidden>
+    <button id="login" type="button">Iniciar sesión</button>
+    <button id="logout" type="button" hidden>Cerrar sesión</button>
+  </div>
+  <form id="ask">
+    <input id="question" type="text" maxlength="500" minlength="3" required
+           value="¿Cuál es el incremento salarial promedio previsto para 2027?" aria-label="Pregunta">
+    <button type="submit">Preguntar</button>
+  </form>
+  <div id="examples" aria-label="Ejemplos"></div>
+  <main>
+    <section class="panel" data-side="a">
+      <select aria-label="Usuario izquierdo"></select>
+      <p class="who"></p>
+      <div class="result" aria-live="polite"></div>
+    </section>
+    <section class="panel" data-side="b">
+      <select aria-label="Usuario derecho"></select>
+      <p class="who"></p>
+      <div class="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

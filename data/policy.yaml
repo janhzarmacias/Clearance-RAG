@@ -1,0 +1,29 @@
+# Reglas de gobierno que la ingesta hace cumplir. Un documento que las viole detiene la carga.
+roles:
+  - empleado
+  - ingenieria
+  - soporte
+  - finanzas
+  - gerente_finanzas
+  - rrhh
+  - admin
+
+# Grupo del proveedor de identidad -> rol. Un grupo que no figure aquí no da acceso a nada.
+group_roles:
+  /nebulosa/empleados: empleado
+  /nebulosa/ingenieria: ingenieria
+  /nebulosa/soporte: soporte
+  /nebulosa/finanzas: finanzas
+  /nebulosa/gerencia-finanzas: gerente_finanzas
+  /nebulosa/talento-humano: rrhh
+  /nebulosa/plataforma: admin
+
+classifications:
+  publico: {}
+  interno: {}
+  confidencial:
+    # Nada confidencial puede quedar abierto a toda la empresa.
+    forbidden_roles: [empleado]
+  restringido:
+    # Solo roles con responsabilidad directa sobre información restringida.
+    only_roles: [rrhh, gerente_finanzas, admin]
