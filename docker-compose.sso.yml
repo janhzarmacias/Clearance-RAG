@@ -1,0 +1,57 @@
+# Identidad real con Keycloak (OIDC). Se superpone al archivo principal:
+#   docker compose -f docker-compose.yml -f docker-compose.sso.yml up -d --wait
+# Consola de Keycloak: http://localhost:8081 · usuarios y contraseñas de prueba: keycloak/realm-nebulosa.json
+
+x-oidc: &oidc
+  AUTH_MODE: oidc
+  # El emisor es la URL que ve el navegador; las claves se descargan por la red interna.
+  OIDC_ISSUER: http://localhost:8081/realms/nebulosa
+  OIDC_JWKS_URL: http://keycloak:8080/realms/nebulosa/protocol/openid-connect/certs
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin-solo-demo}
+      KC_HOSTNAME: http://localhost:8081
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      # Memoria acotada: sobra para un realm de demostración.
+      JAVA_OPTS_KC_HEAP: -Xms64m -Xmx384m
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    healthcheck:
+      # La imagen no trae curl: se consulta el puerto de gestión con bash.
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\r\nHost:localhost\r\nConnection:close\r\n\r\n' >&3 && grep -q UP <&3
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  api:
+    environment: *oidc
+    depends_on:
+      keycloak: { condition: service_healthy }
+
+  mcp:
+    environment: *oidc
+    depends_on:
+      keycloak: { condition: service_healthy }
+
+  tests:
+    environment:
+      <<: *oidc
+      # Activa las pruebas de integración contra Keycloak.
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin-solo-demo}
+    depends_on:
+      keycloak: { condition: service_healthy }

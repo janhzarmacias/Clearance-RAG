@@ -1,0 +1,22 @@
+# Trazas distribuidas con Jaeger. Se superpone al archivo principal:
+#   docker compose -f docker-compose.yml -f docker-compose.observability.yml up -d --wait
+# Interfaz: http://localhost:16686 · métricas: http://localhost:8000/metrics
+
+x-tracing: &tracing
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.20.0
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  api:
+    environment: *tracing
+    depends_on:
+      jaeger: { condition: service_started }
+
+  mcp:
+    environment: *tracing
+    depends_on:
+      jaeger: { condition: service_started }
