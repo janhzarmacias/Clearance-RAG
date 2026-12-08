@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!requirements.lock
+!README.md
+!src/**
+!data/**
+!tests/**
+!eval/**
+!keycloak/**
+**/__pycache__
+**/*.egg-info
+data/public
+eval/llm

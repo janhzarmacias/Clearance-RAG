@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.claude/
+# Corpus público: se descarga y se construye al evaluar (CC BY-SA 4.0, no se redistribuye aquí)
+data/public/
+# Peticiones y respuestas intermedias de la medición con LLM (incluyen texto del corpus público)
+eval/llm/
