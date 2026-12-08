@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Pruebas con identidad real: se superpone Keycloak.
+      SSO: -f docker-compose.yml -f docker-compose.sso.yml
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imágenes
+        run: docker compose --profile tools build
+
+      - name: Lint y todas las pruebas (unitarias, API, seguridad, ciclo de vida, MCP y Keycloak)
+        run: docker compose $SSO --profile tools run --rm tests
+
+      - name: Evaluación con controles de calidad (falla ante cualquier fuga)
+        run: >
+          docker compose --profile tools run --rm eval sh -c
+          "rag-acl init-db && rag-acl sync && python -m rag_acl.evaluation --check-gates"
+
+      - name: Arranque completo de la aplicación
+        run: |
+          docker compose $SSO down
+          docker compose up -d --wait
+          curl --fail --silent http://127.0.0.1:8000/health
+          curl --fail --silent http://127.0.0.1:8001/health
+
+      - name: Publicar el informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluacion
+          path: eval/results/
+
+      - name: Registros si algo falló
+        if: failure()
+        run: docker compose $SSO logs --no-color
+
+  # Prueba ciega con el corpus público: tarda y descarga datos, así que se lanza a mano.
+  public:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile tools build public-eval
+      - run: docker compose --profile tools run --rm public-eval
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus-publico
+          path: eval/results/
