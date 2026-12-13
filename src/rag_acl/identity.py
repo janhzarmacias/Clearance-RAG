@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import time
+from pathlib import Path
 from typing import Protocol
 
 import jwt
@@ -95,6 +96,47 @@ class OidcVerifier:
         except jwt.PyJWTError:
             return None
         return principal_from_claims(claims, self.group_roles)
+
+
+class DelegationVerifier:
+    """Token delegado (RFC 8693): la persona en `sub`, el agente en `act`. Los roles salen de `groups`."""
+
+    def __init__(self, issuer: str, public_key: str, audience: str, group_roles: dict[str, str]) -> None:
+        self.issuer = issuer
+        self.public_key = public_key
+        self.audience = audience
+        self.group_roles = group_roles
+
+    def verify(self, token: str) -> Principal | None:
+        try:
+            claims = jwt.decode(
+                token, self.public_key, algorithms=["RS256"], audience=self.audience, issuer=self.issuer,
+                options={"require": _REQUIRED},
+            )
+        except jwt.InvalidTokenError:
+            return None
+        # Sin actor no es una delegación: este emisor no puede presentarse como la persona directamente.
+        if not isinstance(claims.get("act"), dict) or not claims["act"].get("sub"):
+            return None
+        return principal_from_claims(claims, self.group_roles)
+
+
+class AnyVerifier:
+    def __init__(self, *verifiers: TokenVerifier) -> None:
+        self.verifiers = verifiers
+
+    def verify(self, token: str) -> Principal | None:
+        return next((p for v in self.verifiers if (p := v.verify(token))), None)
+
+
+def with_delegation(primary: TokenVerifier, settings: Settings, audience: str,
+                    group_roles: dict[str, str]) -> TokenVerifier:
+    if not settings.delegation_issuer:
+        return primary
+    if not settings.delegation_public_key_file:
+        raise RuntimeError("DELEGATION_ISSUER requiere DELEGATION_PUBLIC_KEY_FILE")
+    public_key = Path(settings.delegation_public_key_file).read_text(encoding="utf-8")
+    return AnyVerifier(primary, DelegationVerifier(settings.delegation_issuer, public_key, audience, group_roles))
 
 
 def build_verifier(settings: Settings, audience: str, group_roles: dict[str, str]) -> TokenVerifier:

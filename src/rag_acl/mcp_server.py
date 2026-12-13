@@ -21,7 +21,7 @@ from starlette.responses import JSONResponse
 
 from .config import Settings
 from .corpus import load_group_roles
-from .identity import build_verifier
+from .identity import build_verifier, with_delegation
 from .models import Principal
 from .service import RagService
 from .telemetry import setup_tracing
@@ -36,7 +36,9 @@ Question = Annotated[str, Field(min_length=3, max_length=500)]
 
 class _Verifier(TokenVerifier):
     def __init__(self, settings: Settings, service: RagService) -> None:
-        self.inner = build_verifier(settings, settings.mcp_audience, load_group_roles(settings.data_dir))
+        groups = load_group_roles(settings.data_dir)
+        primary = build_verifier(settings, settings.mcp_audience, groups)
+        self.inner = with_delegation(primary, settings, settings.mcp_audience, groups)
         self.service = service
 
     async def verify_token(self, token: str) -> AccessToken | None:

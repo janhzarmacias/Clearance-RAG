@@ -59,6 +59,10 @@ Para clientes que solo hablan por entrada y salida estándar, como la configurac
 [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) (de terceros; revísalo antes de usarlo) permite conectar con
 un servidor HTTP.
 
+## Tokens delegados de un orquestador
+
+Con `DELEGATION_ISSUER` y `DELEGATION_PUBLIC_KEY_FILE`, el servidor MCP acepta además tokens RS256 de ese emisor, con audiencia `rag-mcp-server`, `act` (el agente), `sub` (la persona) y `groups`. **Ese emisor decide con qué grupos actúa el agente**: su clave es tan sensible como la del proveedor de identidad. La API web no los acepta.
+
 ## Herramientas
 
 | Herramienta | Qué devuelve |

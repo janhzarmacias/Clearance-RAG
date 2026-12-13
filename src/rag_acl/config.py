@@ -44,6 +44,10 @@ class Settings:
     oidc_audience: str = field(default_factory=lambda: _env("OIDC_AUDIENCE", "rag-acl"))
     oidc_web_client_id: str = field(default_factory=lambda: _env("OIDC_WEB_CLIENT_ID", "rag-web"))
 
+    # Segundo emisor, solo en el servidor MCP: tokens delegados de un orquestador de agentes (docs/mcp.md).
+    delegation_issuer: str = field(default_factory=lambda: _env("DELEGATION_ISSUER", ""))
+    delegation_public_key_file: str = field(default_factory=lambda: _env("DELEGATION_PUBLIC_KEY_FILE", ""))
+
     # Servidor MCP: audiencia propia, para que un token de la web no sirva aquí ni al revés.
     mcp_audience: str = field(default_factory=lambda: _env("MCP_AUDIENCE", "rag-mcp-server"))
     mcp_resource_url: str = field(default_factory=lambda: _env("MCP_RESOURCE_URL", "http://localhost:8001/mcp"))
